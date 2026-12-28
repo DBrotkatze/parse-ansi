@@ -235,6 +235,7 @@ const parse = ansi => {
 		}
 
 		if (decorator === 'reset') {
+			styleState.underline = false
 			styleState.strikethrough = false
 			styleState.inverse = false
 			styleState.italic = false

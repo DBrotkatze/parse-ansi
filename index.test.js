@@ -57,6 +57,15 @@ test('parses robot face as string', t => {
 	t.deepEqual(actual, expected)
 })
 
+test('reset colors and underline with or without an explicit zero', t => {
+	for (const reset of ['\u001B[m', '\u001B[0m']) {
+		const parsed = ansiParse(`\u001B[31m\u001B[4mfile${reset} normal`)
+		t.true(parsed.chunks[2].style.underline)
+		t.deepEqual(parsed.chunks[4].style, {})
+		t.is(parsed.plainText, 'file normal')
+	}
+})
+
 test('reset bold', t => {
 	const text = `\u001B[1m BOLD\u001B[0m NORMAL`
 	const parsed = ansiParse(text)
